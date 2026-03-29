@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Free - Soulconnect</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(139, 21, 56, 0.85), rgba(90, 14, 36, 0.7)),
+                  url('matrimony.jpeg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 50px;
+    }
+    .register-card {
+      background: white;
+      border-radius: 20px;
+      padding: 45px 40px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: fadeUp 0.6s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .card-header { text-align:center; margin-bottom:30px; }
+    .card-header .card-icon { font-size:3rem; }
+    .card-header h2 { color:rgba(139,21,56,0.95); font-size:1.8rem; margin:8px 0 5px; }
+    .card-header .subtitle { color:#999; font-size:0.9rem; }
+    .step-indicator { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:30px; }
+    .step-dot { width:36px; height:36px; border-radius:50%; background:#eee; color:#999; font-weight:bold; font-size:0.9rem; display:flex; align-items:center; justify-content:center; transition:background 0.3s,color 0.3s; }
+    .step-dot.active { background:rgba(139,21,56,0.95); color:white; }
+    .step-dot.done   { background:#2a9d8f; color:white; }
+    .step-line { flex:1; height:3px; background:#eee; border-radius:5px; max-width:80px; transition:background 0.3s; }
+    .step-line.done { background:#2a9d8f; }
+    .form-section-title { color:rgba(139,21,56,0.95); font-size:1rem; font-weight:bold; border-bottom:2px solid #fdd9c5; padding-bottom:8px; margin:20px 0 18px; }
+    .form-row { display:flex; gap:15px; }
+    .form-row .form-group { flex:1; }
+    .form-group { text-align:left; margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.88rem; color:rgba(139,21,56,0.95); font-weight:bold; margin-bottom:6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea { width:100%; padding:11px 15px; border:2px solid #fdd9c5; border-radius:10px; font-size:0.93rem; font-family:inherit; color:#333; outline:none; transition:border-color 0.3s; background:white; box-sizing:border-box; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color:rgba(139,21,56,0.6); }
+    .form-group textarea { resize:vertical; min-height:80px; }
+    .strength-bar-wrap { height:6px; background:#eee; border-radius:4px; margin-top:6px; }
+    .strength-bar { height:6px; border-radius:4px; width:0%; transition:width 0.4s,background 0.4s; }
+    .strength-label { font-size:0.78rem; margin-top:4px; color:#999; }
+    .error-msg { display:none; background:#ffe0e0; color:#c00; padding:10px 15px; border-radius:8px; font-size:0.88rem; margin-bottom:15px; }
+    .btn-row { display:flex; gap:12px; margin-top:10px; }
+    .btn-next,
+    .btn-submit { flex:1; padding:13px; background:rgba(139,21,56,0.95); color:white; border:none; border-radius:30px; font-size:1rem; font-family:inherit; font-weight:bold; cursor:pointer; transition:background 0.3s,transform 0.2s; }
+    .btn-next:hover,
+    .btn-submit:hover { background:rgba(110,16,44,1); transform:scale(1.02); }
+    .btn-back { flex:1; padding:13px; background:#f5f5f5; color:#555; border:2px solid #ddd; border-radius:30px; font-size:1rem; font-family:inherit; font-weight:bold; cursor:pointer; }
+    .btn-back:hover { background:#ebebeb; }
+    .login-link { text-align:center; font-size:0.9rem; color:#666; margin-top:18px; }
+    .login-link a { color:rgba(139,21,56,0.95); font-weight:bold; }
+    #step2 { display:none; }
+    .success-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; }
+    .success-overlay.show { display:flex; }
+    .success-box { background:white; border-radius:20px; padding:50px 40px; text-align:center; max-width:380px; animation:fadeUp 0.5s ease; }
+    .success-box .big-icon { font-size:4rem; margin-bottom:15px; }
+    .success-box h2 { color:rgba(139,21,56,0.95); font-size:1.6rem; margin-bottom:10px; }
+    .success-box p  { color:#666; margin-bottom:25px; font-size:0.95rem; }
+    .success-box a  { display:inline-block; background:rgba(139,21,56,0.95); color:white; padding:12px 35px; border-radius:30px; font-weight:bold; }
+
+    /* Profile picture styles */
+    .profile-pic-wrapper { display:flex; flex-direction:column; align-items:center; margin-bottom:22px; }
+    .profile-pic-circle { width:110px; height:110px; border-radius:50%; border:3px dashed rgba(139,21,56,0.5); background:#fff5f7; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; position:relative; transition:border-color 0.3s,transform 0.2s; }
+    .profile-pic-circle:hover { border-color:rgba(139,21,56,0.95); transform:scale(1.04); }
+    .profile-pic-circle .cam-icon { font-size:2.5rem; color:rgba(139,21,56,0.5); }
+    .profile-pic-circle img { width:100%; height:100%; object-fit:cover; display:none; position:absolute; top:0; left:0; }
+    .edit-badge { position:absolute; bottom:5px; right:5px; background:rgba(139,21,56,0.95); color:white; border-radius:50%; width:26px; height:26px; font-size:0.75rem; display:flex; align-items:center; justify-content:center; }
+    .profile-pic-hint { font-size:0.8rem; color:#999; margin-top:8px; }
+    #profilePicInput { display:none; }
+
+    /* Loading spinner shown while submitting */
+    .btn-submit.loading { opacity:0.7; cursor:not-allowed; }
+
+    @media (max-width:560px) {
+      .form-row { flex-direction:column; gap:0; }
+      .register-card { padding:30px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><h2>💍Soulconnect</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search Matches</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html" class="btn-register">Register Free</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="search.html">Search Matches</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register Free</a>
+  </div>
+
+  <div class="register-page">
+    <div class="register-card">
+
+      <div class="card-header">
+        <div class="card-icon">✨</div>
+        <h2>Create Your Profile</h2>
+        <p class="subtitle">Join 50,000+ members looking for their life partner</p>
+      </div>
+
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot1">1</div>
+        <div class="step-line" id="line1"></div>
+        <div class="step-dot" id="dot2">2</div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <p class="form-section-title">📷 Profile Photo</p>
+        <div class="profile-pic-wrapper">
+          <div class="profile-pic-circle" onclick="document.getElementById('profilePicInput').click()">
+            <span class="cam-icon" id="camIcon">📷</span>
+            <img id="picPreview" src="" alt="Profile Preview" />
+            <span class="edit-badge">✏️</span>
+          </div>
+          <p class="profile-pic-hint">Click to upload your photo</p>
+          <input type="file" id="profilePicInput" accept="image/*" onchange="showPreview(this)" />
+        </div>
+
+        <p class="form-section-title">👤 Basic Information</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Rahul" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="gender">
+              <option value="">-- Select --</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>📧 Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>📱 Mobile Number</label>
+          <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label>🔒 Create Password</label>
+          <input type="password" id="password" placeholder="Min. 6 characters" oninput="checkPasswordStrength(this.value)" />
+          <div class="strength-bar-wrap"><div class="strength-bar" id="strengthBar"></div></div>
+          <p class="strength-label" id="strengthLabel">Enter password to see strength</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn-next" onclick="goToStep2()">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2">
+        <p class="form-section-title">🪔 Profile Details</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Religion</label>
+            <select id="religion">
+              <option value="">-- Select --</option>
+              <option>Hindu</option><option>Muslim</option><option>Christian</option>
+              <option>Sikh</option><option>Jain</option><option>Buddhist</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Caste / Community</label>
+            <input type="text" id="caste" placeholder="e.g. Brahmin, Yadav" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>🎓 Education</label>
+            <select id="education">
+              <option value="">-- Select --</option>
+              <option>B.Tech / B.E.</option><option>B.Sc</option><option>B.Com / BBA</option>
+              <option>M.Tech / M.E.</option><option>MBA</option><option>MBBS / Doctor</option>
+              <option>Other Graduate</option><option>Post Graduate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>💼 Occupation</label>
+            <input type="text" id="occupation" placeholder="e.g. Software Engineer" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>📍 State</label>
+            <select id="state">
+              <option value="">-- Select --</option>
+              <option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option>
+              <option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option>
+              <option>Uttar Pradesh</option><option>Gujarat</option><option>Rajasthan</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="city" placeholder="e.g. Hyderabad" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>📝 About Yourself</label>
+          <textarea id="about" placeholder="Write a short description about yourself..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goBackToStep1()">← Back</button>
+          <button class="btn-submit" id="submitBtn" onclick="submitRegistration()">🎉 Create My Profile</button>
+        </div>
+      </div>
+
+      <p class="login-link">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="big-icon">🎊</div>
+      <h2>Profile Created!</h2>
+      <p>Welcome to Soulconnect! Your profile has been created successfully.</p>
+      <a href="search.html">🔍 Find Matches</a>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+
+    // ---- Profile picture preview ----
+    function showPreview(input) {
+      if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("picPreview").src = e.target.result;
+          document.getElementById("picPreview").style.display = "block";
+          document.getElementById("camIcon").style.display = "none";
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ---- Step 1 validation ----
+    function goToStep2() {
+      var picInput = document.getElementById("profilePicInput");
+      if (picInput.files.length === 0) { showError("⚠️ Please upload a profile photo."); return; }
+      if (!document.getElementById("fname").value.trim())     { showError("⚠️ Enter your first name."); return; }
+      if (!document.getElementById("lname").value.trim())     { showError("⚠️ Enter your last name."); return; }
+      if (!document.getElementById("dob").value)              { showError("⚠️ Select your date of birth."); return; }
+      if (!document.getElementById("gender").value)           { showError("⚠️ Select your gender."); return; }
+      var email = document.getElementById("email").value.trim();
+      if (!email || !email.includes("@"))                     { showError("⚠️ Enter a valid email."); return; }
+      var mobile = document.getElementById("mobile").value.trim();
+      if (mobile.length !== 10 || isNaN(mobile))              { showError("⚠️ Mobile must be 10 digits."); return; }
+      if (document.getElementById("password").value.length < 6) { showError("⚠️ Password min 6 characters."); return; }
+
+      document.getElementById("errorMsg").style.display = "none";
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+      document.getElementById("dot1").className = "step-dot done";
+      document.getElementById("dot1").textContent = "✓";
+      document.getElementById("dot2").className = "step-dot active";
+      document.getElementById("line1").className = "step-line done";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackToStep1() {
+      document.getElementById("step2").style.display = "none";
+      document.getElementById("step1").style.display = "block";
+      document.getElementById("dot1").className = "step-dot active";
+      document.getElementById("dot1").textContent = "1";
+      document.getElementById("dot2").className = "step-dot";
+      document.getElementById("line1").className = "step-line";
+    }
+
+    // ============================================
+    // SUBMIT REGISTRATION — sends data to PHP
+    // Uses FormData to include the image file
+    // Uses fetch() to send without page reload
+    // ============================================
+    function submitRegistration() {
+      var religion  = document.getElementById("religion").value;
+      var education = document.getElementById("education").value;
+      var state     = document.getElementById("state").value;
+      var city      = document.getElementById("city").value.trim();
+
+      if (!religion || !education || !state || !city) {
+        showError("⚠️ Please fill in Religion, Education, State, and City.");
+        return;
+      }
+
+      // FormData automatically collects all form fields
+      // including files (profile picture)
+      var formData = new FormData();
+      formData.append("first_name",  document.getElementById("fname").value.trim());
+      formData.append("last_name",   document.getElementById("lname").value.trim());
+      formData.append("email",       document.getElementById("email").value.trim());
+      formData.append("mobile",      document.getElementById("mobile").value.trim());
+      formData.append("password",    document.getElementById("password").value);
+      formData.append("dob",         document.getElementById("dob").value);
+      formData.append("gender",      document.getElementById("gender").value);
+      formData.append("religion",    religion);
+      formData.append("caste",       document.getElementById("caste").value.trim());
+      formData.append("education",   education);
+      formData.append("occupation",  document.getElementById("occupation").value.trim());
+      formData.append("state",       state);
+      formData.append("city",        city);
+      formData.append("about_me",    document.getElementById("about").value.trim());
+
+      // Append the profile picture file
+      var picFile = document.getElementById("profilePicInput").files[0];
+      if (picFile) {
+        formData.append("profile_pic", picFile);
+      }
+
+      // Show loading state on button
+      var btn = document.getElementById("submitBtn");
+      btn.textContent = "⏳ Creating Profile...";
+      btn.classList.add("loading");
+      btn.disabled = true;
+
+      // ---- Send data to PHP using fetch() ----
+      // fetch() sends an HTTP request without reloading the page
+      fetch("/heysoul/backend/register.php", {
+        method: "POST",
+        body: formData     // FormData handles multipart encoding automatically
+      })
+      .then(function(response) {
+        // response.json() converts the JSON text PHP sent into a JS object
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.success) {
+          // Show success popup
+          document.getElementById("successOverlay").classList.add("show");
+        } else {
+          // Show error from PHP
+          showError("❌ " + data.message);
+          btn.textContent = "🎉 Create My Profile";
+          btn.classList.remove("loading");
+          btn.disabled = false;
+        }
+      })
+      .catch(function(error) {
+        // Network error or server down
+        showError("❌ Could not connect to server. Is XAMPP running?");
+        btn.textContent = "🎉 Create My Profile";
+        btn.classList.remove("loading");
+        btn.disabled = false;
+      });
+    }
+
+    // ---- Password strength ----
+    function checkPasswordStrength(pass) {
+      var bar = document.getElementById("strengthBar");
+      var label = document.getElementById("strengthLabel");
+      if (pass.length === 0) { bar.style.width = "0%"; label.textContent = "Enter password to see strength"; return; }
+      var score = 0;
+      if (pass.length >= 6)            score++;
+      if (pass.length >= 10)           score++;
+      if (/[A-Z]/.test(pass))          score++;
+      if (/[0-9]/.test(pass))          score++;
+      if (/[^A-Za-z0-9]/.test(pass))  score++;
+      if (score <= 1) {
+        bar.style.width = "30%"; bar.style.background = "#e63946";
+        label.textContent = "Weak – try adding numbers or symbols"; label.style.color = "#e63946";
+      } else if (score <= 3) {
+        bar.style.width = "65%"; bar.style.background = "#f4a261";
+        label.textContent = "Medium – good, can be stronger!"; label.style.color = "#f4a261";
+      } else {
+        bar.style.width = "100%"; bar.style.background = "#2a9d8f";
+        label.textContent = "Strong password ✅"; label.style.color = "#2a9d8f";
+      }
+    }
+
+    function showError(msg) {
+      var e = document.getElementById("errorMsg");
+      e.style.display = "block";
+      e.textContent = msg;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

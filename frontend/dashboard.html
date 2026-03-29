@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard - Soulconnect</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    .dashboard-page { min-height:100vh; background:#f9f0f3; padding-top:80px; padding-bottom:50px; }
+
+    .dashboard-banner {
+      background: linear-gradient(135deg, rgba(139,21,56,0.95), rgba(90,14,36,0.9));
+      color: white; padding:35px 30px; text-align:center;
+    }
+    .dashboard-banner h1 { font-size:1.8rem; margin-bottom:5px; }
+    .dashboard-banner p  { opacity:0.85; font-size:0.95rem; }
+
+    .dashboard-container { max-width:1000px; margin:0 auto; padding:30px 20px; }
+
+    .top-row { display:grid; grid-template-columns:300px 1fr; gap:25px; margin-bottom:25px; }
+
+    .profile-card-main {
+      background:white; border-radius:20px; padding:30px 20px; text-align:center;
+      box-shadow:0 4px 20px rgba(139,21,56,0.1); border-top:5px solid rgba(139,21,56,0.9);
+      animation:fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)}
+    }
+
+    .dash-pic {
+      width:100px; height:100px; border-radius:50%; margin:0 auto 15px;
+      border:4px solid #fdd9c5; display:block; background:#fff5f7;
+      font-size:3rem; line-height:100px; text-align:center; overflow:hidden;
+    }
+    .dash-pic img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+    .profile-card-main h2    { color:rgba(139,21,56,0.95); font-size:1.3rem; margin-bottom:4px; }
+    .profile-card-main .member-badge { font-size:0.78rem; color:#999; margin-bottom:15px; }
+
+    .profile-info-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:8px 0; border-bottom:1px solid #fdd9c5; font-size:0.85rem;
+    }
+    .profile-info-row:last-child { border-bottom:none; }
+    .info-label { color:#999; font-size:0.78rem; }
+    .info-value { color:#333; font-weight:bold; font-size:0.85rem; }
+
+    .btn-edit-profile {
+      margin-top:18px; width:100%; padding:10px;
+      background:rgba(139,21,56,0.95); color:white; border:none;
+      border-radius:25px; font-size:0.9rem; font-family:inherit;
+      font-weight:bold; cursor:pointer; transition:background 0.3s;
+    }
+    .btn-edit-profile:hover { background:rgba(110,16,44,1); }
+
+    .right-col { display:flex; flex-direction:column; gap:20px; }
+
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+
+    .stat-card {
+      background:white; border-radius:16px; padding:20px 15px; text-align:center;
+      box-shadow:0 4px 15px rgba(139,21,56,0.08); border-top:4px solid #fdd9c5;
+      animation:fadeUp 0.6s ease; cursor:pointer;
+      transition:transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .stat-card:hover  { transform:translateY(-4px); box-shadow:0 8px 20px rgba(139,21,56,0.15); border-top-color:rgba(139,21,56,0.6); }
+    .stat-card.active { border-top-color:rgba(139,21,56,0.95); background:#fff5f7; }
+
+    .stat-card .stat-number { font-size:2rem; font-weight:bold; color:rgba(139,21,56,0.95); }
+    .stat-card .stat-label  { font-size:0.78rem; color:#999; margin-top:4px; }
+    .stat-card .stat-icon   { font-size:1.5rem; margin-bottom:8px; }
+    .stat-card .stat-hint   { font-size:0.7rem; color:#ccc; margin-top:3px; }
+
+    .pending-badge {
+      position: absolute;
+      top: -8px; right: -8px;
+      background: #e63946;
+      color: white;
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .about-box {
+      background:white; border-radius:16px; padding:22px 25px;
+      box-shadow:0 4px 15px rgba(139,21,56,0.08); animation:fadeUp 0.7s ease;
+    }
+
+    .box-title {
+      color:rgba(139,21,56,0.95); font-size:1rem; font-weight:bold;
+      border-bottom:2px solid #fdd9c5; padding-bottom:8px; margin-bottom:15px;
+    }
+    .about-box p { color:#555; font-size:0.9rem; line-height:1.7; }
+
+    .interests-panel {
+      background:white; border-radius:20px; padding:25px;
+      box-shadow:0 4px 20px rgba(139,21,56,0.08);
+      margin-bottom:25px; display:none; animation:fadeUp 0.4s ease;
+    }
+    .interests-panel.show { display:block; }
+
+    .interests-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+      gap:15px; margin-top:15px;
+    }
+
+    .interest-card {
+      border:2px solid #fdd9c5; border-radius:14px; padding:18px 12px;
+      text-align:center; transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .interest-card:hover { transform:translateY(-3px); box-shadow:0 6px 15px rgba(139,21,56,0.12); }
+
+    .interest-card.accepted { border-color:#2a9d8f; background:#f0fffe; }
+    .interest-card.rejected { border-color:#ddd;    background:#fafafa; opacity:0.7; }
+    .interest-card.pending  { border-color:#fdd9c5; }
+
+    .int-avatar {
+      width:60px; height:60px; border-radius:50%; margin:0 auto 10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; border:3px solid #fdd9c5; overflow:hidden; background:#fff5f7;
+    }
+    .int-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+    .interest-card h4      { color:rgba(139,21,56,0.95); font-size:0.9rem; margin-bottom:3px; }
+    .interest-card .int-detail { font-size:0.75rem; color:#999; margin-bottom:3px; }
+    .interest-card .int-time   { font-size:0.7rem; color:#ccc; margin-bottom:8px; }
+
+    .int-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-bottom:10px; }
+    .int-tag  { background:#fff0e8; color:#b5451b; font-size:0.68rem; padding:2px 7px; border-radius:10px; font-weight:bold; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .status-badge.pending  { background:#fff3cd; color:#856404; }
+    .status-badge.accepted { background:#d4edda; color:#155724; }
+    .status-badge.rejected { background:#f8d7da; color:#721c24; }
+
+    .btn-action-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .btn-accept {
+      flex:1; padding:7px 5px;
+      background:#2a9d8f; color:white; border:none;
+      border-radius:10px; font-size:0.78rem; font-family:inherit;
+      font-weight:bold; cursor:pointer; transition:background 0.3s;
+    }
+    .btn-accept:hover { background:#21867a; }
+
+    .btn-reject {
+      flex:1; padding:7px 5px;
+      background:#e63946; color:white; border:none;
+      border-radius:10px; font-size:0.78rem; font-family:inherit;
+      font-weight:bold; cursor:pointer; transition:background 0.3s;
+    }
+    .btn-reject:hover { background:#c1121f; }
+
+    .btn-int-interest {
+      width:100%; padding:6px;
+      background:rgba(139,21,56,0.95); color:white; border:none;
+      border-radius:12px; font-size:0.78rem; font-family:inherit;
+      font-weight:bold; cursor:pointer; transition:background 0.3s;
+    }
+    .btn-int-interest:hover { background:rgba(110,16,44,1); }
+    .btn-int-interest.sent  { background:#2a9d8f; cursor:default; }
+
+    .empty-msg { text-align:center; padding:30px; color:#ccc; font-size:0.9rem; }
+    .empty-msg .empty-icon { font-size:2.5rem; margin-bottom:10px; }
+
+    .suggestions-section {
+      background:white; border-radius:20px; padding:25px;
+      box-shadow:0 4px 20px rgba(139,21,56,0.08); animation:fadeUp 0.8s ease;
+    }
+    .suggestions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:15px; }
+
+    .sug-card { border:2px solid #fdd9c5; border-radius:14px; padding:20px 15px; text-align:center; transition:transform 0.2s,box-shadow 0.2s; }
+    .sug-card:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(139,21,56,0.12); }
+
+    .sug-avatar { width:65px; height:65px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; border:3px solid #fdd9c5; overflow:hidden; background:#fff5f7; }
+    .sug-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+    .sug-card h4         { color:rgba(139,21,56,0.95); font-size:0.95rem; margin-bottom:3px; }
+    .sug-card .sug-detail{ font-size:0.78rem; color:#999; margin-bottom:10px; }
+    .sug-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-bottom:12px; }
+    .sug-tag  { background:#fff0e8; color:#b5451b; font-size:0.7rem; padding:2px 8px; border-radius:10px; font-weight:bold; }
+
+    .btn-sug-interest { width:100%; padding:7px; background:rgba(139,21,56,0.95); color:white; border:none; border-radius:15px; font-size:0.8rem; font-family:inherit; font-weight:bold; cursor:pointer; transition:background 0.3s; }
+    .btn-sug-interest:hover { background:rgba(110,16,44,1); }
+    .btn-sug-interest.sent  { background:#2a9d8f; cursor:default; }
+
+    .quick-actions { display:flex; gap:15px; margin-bottom:25px; flex-wrap:wrap; }
+    .action-btn { flex:1; min-width:150px; padding:14px 20px; border-radius:14px; border:none; font-size:0.9rem; font-family:inherit; font-weight:bold; cursor:pointer; transition:transform 0.2s,box-shadow 0.2s; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .action-btn:hover   { transform:translateY(-3px); box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+    .action-btn.primary { background:rgba(139,21,56,0.95); color:white; }
+    .action-btn.danger  { background:#fff0e8; color:#b5451b; border:2px solid #fdd9c5; }
+
+    .loading-screen { text-align:center; padding:80px 20px; color:rgba(139,21,56,0.7); font-size:1.1rem; }
+
+    @media (max-width:768px) {
+      .top-row { grid-template-columns:1fr; }
+      .suggestions-grid { grid-template-columns:1fr; }
+      .interests-grid   { grid-template-columns:repeat(2,1fr); }
+      .quick-actions    { flex-direction:column; }
+    }
+    @media (max-width:480px) {
+      .stats-row      { grid-template-columns:1fr 1fr; }
+      .interests-grid { grid-template-columns:1fr; }
+      .suggestions-grid { grid-template-columns:1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><h2>💍Soulconnect</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search Matches</a></li>
+      <li><a href="dashboard.html">My Dashboard</a></li>
+      <li><a href="../backend/logout.php" class="btn-register">Logout</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="search.html">Search Matches</a>
+    <a href="dashboard.html">My Dashboard</a>
+    <a href="../backend/logout.php">Logout</a>
+  </div>
+
+  <div class="dashboard-page">
+
+    <div class="dashboard-banner">
+      <h1 id="welcomeMsg">⏳ Loading your dashboard...</h1>
+      <p id="welcomeSub">Please wait</p>
+    </div>
+
+    <div class="dashboard-container" id="dashContent" style="display:none;">
+
+      <div class="quick-actions">
+        <a href="search.html" class="action-btn primary">🔍 Search Matches</a>
+        <a href="../backend/logout.php" class="action-btn danger">🚪 Logout</a>
+      </div>
+
+      <div class="top-row">
+
+        <!-- Profile Card -->
+        <div class="profile-card-main">
+          <div class="dash-pic" id="dashPic">👤</div>
+          <h2 id="dashName">Loading...</h2>
+          <p class="member-badge" id="dashMember">Member since ...</p>
+          <div class="profile-info-row"><span class="info-label">Age</span><span class="info-value" id="infoAge">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Gender</span><span class="info-value" id="infoGender">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Religion</span><span class="info-value" id="infoReligion">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Education</span><span class="info-value" id="infoEducation">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Occupation</span><span class="info-value" id="infoOccupation">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Location</span><span class="info-value" id="infoLocation">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Mobile</span><span class="info-value" id="infoMobile">-</span></div>
+          <div class="profile-info-row"><span class="info-label">Email</span><span class="info-value" id="infoEmail" style="font-size:0.75rem;">-</span></div>
+          <button class="btn-edit-profile" onclick="window.location.href='edit_profile.html'">✏️ Edit Profile</button>
+        </div>
+
+        <!-- Right column -->
+        <div class="right-col">
+          <div class="stats-row">
+
+            <!-- Interests Sent stat -->
+            <div class="stat-card" id="cardSent" onclick="togglePanel('sent')">
+              <div class="stat-icon">💌</div>
+              <div class="stat-number" id="statSent">0</div>
+              <div class="stat-label">Interests Sent</div>
+              <div class="stat-hint">Click to view ▼</div>
+            </div>
+
+            <!-- Interests Received stat -->
+            <div class="stat-card" id="cardReceived" onclick="togglePanel('received')">
+              <div class="stat-icon">💝</div>
+              <div class="stat-number" id="statReceived">0</div>
+              <div class="stat-label">Interests Received</div>
+              <div class="stat-hint">Click to view ▼</div>
+              <div class="pending-badge" id="pendingBadge" style="display:none;">0</div>
+            </div>
+
+            <!-- ✅ MODIFIED: Added cardMatches onclick now correctly calls togglePanel('matches') -->
+            <div class="stat-card" id="cardMatches" onclick="togglePanel('matches')">
+              <div class="stat-icon">💑</div>
+              <!-- ✅ MODIFIED: id="statMatches" — this is now populated in JS below -->
+              <div class="stat-number" id="statMatches">0</div>
+              <div class="stat-label">Mutual Matches</div>
+              <div class="stat-hint">Click to view ▼</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div class="stat-number" id="statProfiles">0</div>
+              <div class="stat-label">Total Profiles</div>
+            </div>
+
+          </div>
+
+          <div class="about-box">
+            <p class="box-title">📝 About Me</p>
+            <p id="dashAbout">No description added yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: People who sent interest TO ME -->
+      <div class="interests-panel" id="panelReceived">
+        <p class="box-title">💝 People Who Sent Interest To Me</p>
+        <div class="interests-grid" id="gridReceived"></div>
+      </div>
+
+      <!-- PANEL: People I sent interest TO -->
+      <div class="interests-panel" id="panelSent">
+        <p class="box-title">💌 Profiles I Sent Interest To</p>
+        <div class="interests-grid" id="gridSent"></div>
+      </div>
+
+      <!-- ✅ MODIFIED: NEW — Mutual Matches panel added (was completely missing before) -->
+      <div class="interests-panel" id="panelMatches">
+        <p class="box-title">💑 Your Mutual Matches</p>
+        <div class="interests-grid" id="gridMatches"></div>
+      </div>
+      <!-- ✅ MODIFIED END -->
+
+      <!-- Suggested Matches -->
+      <div class="suggestions-section">
+        <p class="box-title">✨ Suggested Matches For You</p>
+        <div class="suggestions-grid" id="suggestionsGrid"></div>
+      </div>
+
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">⏳ Loading your dashboard...</div>
+
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+
+    var avatarColors = ["#f4a261","#e76f51","#2a9d8f","#457b9d","#6a4c93","#1982c4","#8ac926","#ff595e"];
+    var avatarEmoji  = { "male": "👨", "female": "👩" };
+
+    window.onload = function () {
+      fetch("../backend/dashboard.php")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+
+          document.getElementById("loadingScreen").style.display = "none";
+
+          if (!data.success) {
+            if (data.redirect) { alert("Please login first!"); window.location.href = data.redirect; }
+            else { document.getElementById("welcomeMsg").textContent = "❌ " + data.message; }
+            return;
+          }
+
+          document.getElementById("dashContent").style.display = "block";
+
+          var u = data.user;
+          var s = data.stats;
+
+          // Welcome banner
+          document.getElementById("welcomeMsg").textContent = "👋 Welcome back, " + u.first_name + "!";
+          document.getElementById("welcomeSub").textContent = "Member since " + u.member_since;
+
+          // Profile picture
+          var picDiv = document.getElementById("dashPic");
+          if (u.profile_pic) {
+            picDiv.innerHTML = '<img src="' + u.profile_pic + '" alt="Profile Photo" />';
+            picDiv.style.lineHeight = "normal";
+          } else {
+            picDiv.textContent = (u.gender === 'male') ? '👨' : '👩';
+          }
+
+          // Fill info
+          document.getElementById("dashName").textContent       = u.name;
+          document.getElementById("dashMember").textContent     = "Member since " + u.member_since;
+          document.getElementById("infoAge").textContent        = u.age + " years";
+          document.getElementById("infoGender").textContent     = u.gender.charAt(0).toUpperCase() + u.gender.slice(1);
+          document.getElementById("infoReligion").textContent   = u.religion;
+          document.getElementById("infoEducation").textContent  = u.education;
+          document.getElementById("infoOccupation").textContent = u.occupation;
+          document.getElementById("infoLocation").textContent   = u.city + ", " + u.state;
+          document.getElementById("infoMobile").textContent     = u.mobile;
+          document.getElementById("infoEmail").textContent      = u.email;
+          document.getElementById("dashAbout").textContent      = u.about_me || "No description added yet.";
+
+          // Stats
+          document.getElementById("statSent").textContent     = s.interests_sent;
+          document.getElementById("statReceived").textContent = s.interests_received;
+          document.getElementById("statProfiles").textContent = s.total_profiles;
+
+          // ✅ MODIFIED: Populate mutual matches count (was missing — always showed "0" before)
+          document.getElementById("statMatches").textContent = s.mutual_matches;
+          // ✅ MODIFIED END
+
+          // Show red badge if there are pending interests
+          if (s.pending_count > 0) {
+            var badge = document.getElementById("pendingBadge");
+            badge.style.display  = "flex";
+            badge.textContent    = s.pending_count;
+          }
+
+          // Render interest panels
+          renderReceivedCards(data.liked_me   || []);
+          renderSentCards(data.sent_to        || []);
+          renderSuggestions(data.suggestions  || []);
+
+          // ✅ MODIFIED: Render mutual matches panel (was missing — data was fetched but never rendered)
+          renderMatchCards(data.matches || []);
+          // ✅ MODIFIED END
+        })
+        .catch(function(err) {
+          document.getElementById("loadingScreen").innerHTML =
+            "❌ Cannot connect to server. Make sure XAMPP is running.<br><small>" + err + "</small>";
+        });
+    };
+
+    // =============================================
+    // ✅ MODIFIED: togglePanel() — added full 'matches' branch.
+    // Before: only handled 'sent' and 'received'. Clicking
+    // the Mutual Matches card did nothing (silent fail).
+    // Now: all three panels open/close correctly and
+    // closing one always closes the other two.
+    // =============================================
+    function togglePanel(type) {
+      var pR = document.getElementById("panelReceived");
+      var pS = document.getElementById("panelSent");
+      var pM = document.getElementById("panelMatches"); // ✅ MODIFIED: added
+      var cR = document.getElementById("cardReceived");
+      var cS = document.getElementById("cardSent");
+      var cM = document.getElementById("cardMatches");  // ✅ MODIFIED: added
+
+      // ✅ MODIFIED: Close ALL panels and cards first, then toggle selected
+      [pR, pS, pM].forEach(function(p) { p.classList.remove("show"); });
+      [cR, cS, cM].forEach(function(c) { c.classList.remove("active"); });
+
+      var panelMap = { received: pR, sent: pS, matches: pM };
+      var cardMap  = { received: cR, sent: cS, matches: cM };
+
+      panelMap[type].classList.toggle("show");
+      cardMap[type].classList.toggle("active");
+      // ✅ MODIFIED END
+
+      setTimeout(function() {
+        if (panelMap[type].classList.contains("show"))
+          panelMap[type].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+    // =============================================
+    // END MODIFIED togglePanel
+    // =============================================
+
+    // RENDER RECEIVED INTERESTS
+    function renderReceivedCards(list) {
+      var grid = document.getElementById("gridReceived");
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '<div class="empty-msg"><div class="empty-icon">💔</div><p>No one has sent you interest yet.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      for (var i = 0; i < list.length; i++) {
+        var p     = list[i];
+        var color = avatarColors[i % avatarColors.length];
+        var emoji = avatarEmoji[p.gender] || "👤";
+
+        var avatarHTML = p.profile_pic
+          ? '<div class="int-avatar"><img src="' + p.profile_pic + '" alt="' + p.name + '" /></div>'
+          : '<div class="int-avatar" style="background:' + color + '">' + emoji + '</div>';
+
+        var statusLabels = { 'pending': '⏳ Pending', 'accepted': '✅ Accepted', 'rejected': '❌ Rejected' };
+        var statusBadge  = '<span class="status-badge ' + p.status + '">' + (statusLabels[p.status] || p.status) + '</span>';
+
+        var btnHTML = '';
+        if (p.status === 'pending') {
+          btnHTML =
+            '<div class="btn-action-row">' +
+              '<button class="btn-accept" onclick="respondInterest(this,' + p.id + ',\'accepted\',' + i + ')">✅ Accept</button>' +
+              '<button class="btn-reject" onclick="respondInterest(this,' + p.id + ',\'rejected\',' + i + ')">❌ Reject</button>' +
+            '</div>';
+        }
+
+        grid.innerHTML +=
+          '<div class="interest-card ' + p.status + '" id="recCard' + i + '">' +
+            avatarHTML +
+            '<h4>' + p.name + '</h4>' +
+            '<p class="int-detail">📍 ' + p.city + ' | Age: ' + p.age + '</p>' +
+            '<p class="int-time">🕐 ' + p.sent_at + '</p>' +
+            '<div class="int-tags">' +
+              '<span class="int-tag">🎓 ' + p.education + '</span>' +
+              '<span class="int-tag">🪔 ' + p.religion + '</span>' +
+            '</div>' +
+            statusBadge +
+            btnHTML +
+          '</div>';
+      }
+    }
+
+    // RENDER SENT INTERESTS
+    function renderSentCards(list) {
+      var grid = document.getElementById("gridSent");
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '<div class="empty-msg"><div class="empty-icon">📭</div><p>You have not sent interest to anyone yet.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      for (var i = 0; i < list.length; i++) {
+        var p     = list[i];
+        var color = avatarColors[i % avatarColors.length];
+        var emoji = avatarEmoji[p.gender] || "👤";
+
+        var avatarHTML = p.profile_pic
+          ? '<div class="int-avatar"><img src="' + p.profile_pic + '" alt="' + p.name + '" /></div>'
+          : '<div class="int-avatar" style="background:' + color + '">' + emoji + '</div>';
+
+        var statusLabels = { 'pending': '⏳ Awaiting Response', 'accepted': '✅ Accepted by them!', 'rejected': '❌ Declined' };
+        var statusBadge  = '<span class="status-badge ' + p.status + '">' + (statusLabels[p.status] || p.status) + '</span>';
+
+        grid.innerHTML +=
+          '<div class="interest-card ' + p.status + '">' +
+            avatarHTML +
+            '<h4>' + p.name + '</h4>' +
+            '<p class="int-detail">📍 ' + p.city + ' | Age: ' + p.age + '</p>' +
+            '<p class="int-time">🕐 ' + p.sent_at + '</p>' +
+            '<div class="int-tags">' +
+              '<span class="int-tag">🎓 ' + p.education + '</span>' +
+              '<span class="int-tag">🪔 ' + p.religion + '</span>' +
+            '</div>' +
+            statusBadge +
+          '</div>';
+      }
+    }
+
+    // RESPOND TO INTEREST (Accept or Reject)
+    function respondInterest(btn, senderId, action, cardIndex) {
+      var formData = new URLSearchParams();
+      formData.append("sender_id", senderId);
+      formData.append("action",    action);
+
+      fetch("../backend/respond_interest.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString()
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.success) {
+          var card = document.getElementById("recCard" + cardIndex);
+
+          if (action === 'accepted') {
+            card.className = "interest-card accepted";
+            card.querySelector(".status-badge").className   = "status-badge accepted";
+            card.querySelector(".status-badge").textContent = "✅ Accepted";
+          } else {
+            card.className = "interest-card rejected";
+            card.querySelector(".status-badge").className   = "status-badge rejected";
+            card.querySelector(".status-badge").textContent = "❌ Rejected";
+          }
+
+          var btnRow = card.querySelector(".btn-action-row");
+          if (btnRow) btnRow.remove();
+
+          var badge = document.getElementById("pendingBadge");
+          var curr  = parseInt(badge.textContent) || 0;
+          if (curr - 1 <= 0) {
+            badge.style.display = "none";
+          } else {
+            badge.textContent = curr - 1;
+          }
+
+          alert(data.message);
+        } else {
+          alert("❌ " + data.message);
+        }
+      })
+      .catch(function() { alert("❌ Server error."); });
+    }
+
+    // RENDER SUGGESTIONS
+    function renderSuggestions(list) {
+      var grid = document.getElementById("suggestionsGrid");
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '<p style="color:#999;font-size:0.9rem;">No suggestions yet.</p>';
+        return;
+      }
+
+      grid.innerHTML = "";
+      for (var i = 0; i < list.length; i++) {
+        var p     = list[i];
+        var color = avatarColors[i % avatarColors.length];
+        var emoji = avatarEmoji[p.gender] || "👤";
+
+        var avatarHTML = p.profile_pic
+          ? '<div class="sug-avatar"><img src="' + p.profile_pic + '" alt="' + p.name + '" /></div>'
+          : '<div class="sug-avatar" style="background:' + color + '">' + emoji + '</div>';
+
+        grid.innerHTML +=
+          '<div class="sug-card">' + avatarHTML +
+            '<h4>' + p.name + '</h4>' +
+            '<p class="sug-detail">📍 ' + p.city + ' | Age: ' + p.age + '</p>' +
+            '<div class="sug-tags"><span class="sug-tag">🎓 ' + p.education + '</span><span class="sug-tag">🪔 ' + p.religion + '</span></div>' +
+            '<button class="btn-sug-interest" onclick="sendInterest(this,' + p.id + ',\'' + p.name + '\')">💌 Send Interest</button>' +
+          '</div>';
+      }
+    }
+
+    // SEND INTEREST
+    function sendInterest(btn, receiverId, name) {
+      if (btn.classList.contains("sent")) return;
+      var formData = new URLSearchParams();
+      formData.append("receiver_id", receiverId);
+      fetch("../backend/send_interest.php", {
+        method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:formData.toString()
+      })
+      .then(function(r){return r.json();})
+      .then(function(data){
+        if(data.success){
+          btn.textContent = "✅ Sent!"; btn.classList.add("sent");
+          var curr = parseInt(document.getElementById("statSent").textContent)||0;
+          document.getElementById("statSent").textContent = curr+1;
+        } else { alert(data.message); }
+      })
+      .catch(function(){alert("❌ Server error.");});
+    }
+
+    // =============================================
+    // ✅ MODIFIED: NEW FUNCTION — renderMatchCards()
+    // Was completely missing before. data.matches was
+    // returned by PHP but never rendered on the page.
+    // Shows matched profiles with contact details
+    // (email + mobile) revealed only for mutual matches.
+    // =============================================
+    function renderMatchCards(list) {
+      var grid = document.getElementById("gridMatches");
+
+      if (!list || list.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-msg">' +
+            '<div class="empty-icon">💑</div>' +
+            '<p>No mutual matches yet.<br>Accept each other\'s interest to match!</p>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      for (var i = 0; i < list.length; i++) {
+        var p     = list[i];
+        var color = avatarColors[i % avatarColors.length];
+        var emoji = avatarEmoji[p.gender] || "👤";
+
+        var avatarHTML = p.profile_pic
+          ? '<div class="int-avatar"><img src="' + p.profile_pic + '" alt="' + p.name + '" /></div>'
+          : '<div class="int-avatar" style="background:' + color + '">' + emoji + '</div>';
+
+        grid.innerHTML +=
+          '<div class="interest-card accepted">' +
+            avatarHTML +
+            '<h4>' + p.name + '</h4>' +
+            '<p class="int-detail">📍 ' + p.city + ' | Age: ' + p.age + '</p>' +
+            '<div class="int-tags">' +
+              '<span class="int-tag">🎓 ' + p.education + '</span>' +
+              '<span class="int-tag">🪔 ' + p.religion + '</span>' +
+            '</div>' +
+            '<span class="status-badge accepted">💑 Matched!</span>' +
+            '<p class="int-detail" style="margin-top:8px;">📧 ' + p.email  + '</p>' +
+            '<p class="int-detail">📱 ' + p.mobile + '</p>' +
+          '</div>';
+      }
+    }
+    // =============================================
+    // END MODIFIED — renderMatchCards
+    // =============================================
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+
+
+    /* ---- RESET: removes default browser spacing ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color:rgba(139, 21, 56, 0.95);
+            overflow-x: hidden;
+            background: var(--ivory);
+            line-height: 1.6;
+        }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Reusable heading style for all sections */
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: rgba(139, 21, 56, 0.95);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color:rgba(139, 21, 56, 0.95);
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+
+    /* =====================
+       NAVBAR
+    ===================== */
+    
+    .navbar {
+    	    color:white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(139, 21, 56, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(139, 21, 56, 0.3);
+        }
+
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color:white;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.75;
+    }
+
+    /* Register button in navbar */
+    .btn-register {
+      background-color: white;
+      color: #b5451b !important;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .btn-register:hover {
+      background-color: #ffe0d0;
+      opacity: 1 !important;
+    }
+
+    /* Hamburger for mobile */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Mobile dropdown menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: #c44e22;
+      padding: 10px 20px;
+    }
+
+    .mobile-menu a {
+      color: white;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      font-size: 1rem;
+    }
+
+    /* JS adds this class to open the menu */
+    .mobile-menu.open {
+      display: flex;
+    }
+
+
+    /* =====================
+       HERO BANNER
+    ===================== */
+.hero {
+  background: linear-gradient(135deg, rgba(139, 21, 56, 0.8), rgba(90, 14, 36, 0.6)),
+                        url('matrimony.jpeg') center/cover;
+            animation: zoomIn 20s infinite alternate;
+  background-size: cover;        /* makes image cover entire section */
+  background-position: center;   /* keeps image centered */
+  background-repeat: no-repeat;
+
+  color: white;
+  text-align: center;
+
+  height: 100vh;                 /* full screen height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+ @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+    .hero {
+      
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background-color: white;
+      color: #b5451b;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      margin: 8px;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 1rem;
+      margin: 8px;
+      display: inline-block;
+      transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+
+
+    /* =====================
+       HOW IT WORKS
+    ===================== */
+    .how-it-works {
+      padding: 70px 20px;
+      background-color: #ffffff;
+    }
+
+    .steps-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background-color: #fff8f0;
+      border: 2px solid #fdd9c5;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      width: 200px;
+      transition: box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 6px 20px rgba(181, 69, 27, 0.15);
+    }
+
+    .step-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      color: rgba(139, 21, 56, 0.95);
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #666;
+    }
+
+
+    /* =====================
+       SUCCESS STORIES
+    ===================== */
+    .success-stories {
+      padding: 70px 20px;
+      background-color: #fff8f0;
+    }
+
+    .stories-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .story-card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px 25px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 4px solid #b5451b;
+    }
+
+    .couple-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .story-card h3 {
+      color: rgba(139, 21, 56, 0.95);
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .story-location {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    .story-text {
+      font-size: 0.9rem;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .married-date {
+      font-size: 0.85rem;
+      color: #b5451b;
+      font-weight: bold;
+      background-color: #fff0e8;
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+
+    /* =====================
+       STATISTICS SECTION
+    ===================== */
+    .stats-section {
+      background-color:rgba(139, 21, 56, 0.95);
+      padding: 60px 20px;
+      color: white;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 50px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .stat-box h2 {
+      font-size: 2.8rem;
+      font-weight: bold;
+    }
+
+    .stat-box p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 5px;
+    }
+
+
+    /* =====================
+       FOOTER
+    ===================== */
+    .footer {
+      background-color: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: #f4a261;
+      margin: 0 5px;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .footer p:first-child {
+      margin-bottom: 8px;
+    }
+
+
+    /* =====================
+       RESPONSIVE - MOBILE
+       Applies when screen is 768px wide or less
+    ===================== */
+    @media (max-width: 768px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .navbar {
+        padding: 15px 20px;
+      }
+
+      .hero {
+        padding: 70px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: block;
+        margin: 10px auto;
+        width: fit-content;
+      }
+
+      .step-card {
+        width: 160px;
+        padding: 20px 15px;
+      }
+
+      .story-card {
+        width: 90%;
+      }
+
+      .stats-container {
+        gap: 30px;
+      }
+    }

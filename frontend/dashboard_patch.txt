@@ -1,0 +1,11 @@
+In your dashboard.html, find this line:
+
+  <button class="btn-edit-profile" onclick="alert('Edit profile feature coming soon!')">
+    ✏️ Edit Profile
+  </button>
+
+CHANGE IT TO:
+
+  <button class="btn-edit-profile" onclick="window.location.href='edit_profile.html'">
+    ✏️ Edit Profile
+  </button>

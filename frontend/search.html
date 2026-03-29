@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Matches - Soulconnect</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-page { min-height:100vh; background:rgba(139,21,56,0.95); padding-top:80px; }
+    .search-banner { color:white; text-align:center; padding:50px 20px 40px; }
+    .search-banner h1 { font-size:2.2rem; margin-bottom:8px; }
+    .search-banner p  { font-size:1rem; opacity:0.9; }
+    .filter-section { background:white; padding:30px; max-width:900px; margin:-20px auto 30px; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.1); }
+    .filter-section h3 { color:rgba(139,21,56,0.95); font-size:1.1rem; margin-bottom:18px; border-bottom:2px solid #fdd9c5; padding-bottom:8px; }
+    .filter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .filter-group label { display:block; font-size:0.82rem; color:rgba(139,21,56,0.95); font-weight:bold; margin-bottom:5px; }
+    .filter-group select,
+    .filter-group input { width:100%; padding:9px 12px; border:2px solid #fdd9c5; border-radius:8px; font-size:0.88rem; font-family:inherit; color:#333; background:white; outline:none; transition:border-color 0.3s; }
+    .filter-group select:focus,
+    .filter-group input:focus { border-color:rgba(139,21,56,0.6); }
+    .filter-btn-row { display:flex; gap:12px; margin-top:20px; justify-content:flex-end; }
+    .btn-search { padding:12px 35px; background:rgba(139,21,56,0.95); color:white; border:none; border-radius:30px; font-size:0.95rem; font-family:inherit; font-weight:bold; cursor:pointer; transition:background 0.3s,transform 0.2s; }
+    .btn-search:hover { background:rgba(110,16,44,1); transform:scale(1.03); }
+    .btn-reset { padding:12px 25px; background:#f5f5f5; color:#666; border:2px solid #ddd; border-radius:30px; font-size:0.95rem; font-family:inherit; font-weight:bold; cursor:pointer; }
+    .btn-reset:hover { background:#ebebeb; }
+    .results-section { max-width:900px; margin:0 auto 60px; padding:0 20px; }
+    .results-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .results-header h3 { color:rgba(139,21,56,0.95); font-size:1.1rem; }
+    .results-count { background:rgba(139,21,56,0.1); color:rgba(139,21,56,0.95); padding:5px 14px; border-radius:20px; font-size:0.85rem; font-weight:bold; }
+    .profiles-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .profile-card { background:white; border-radius:16px; padding:25px 20px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.07); border-top:4px solid #b5451b; transition:transform 0.25s,box-shadow 0.25s; animation:fadeUp 0.5s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .profile-card:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(139,21,56,0.15); }
+    .profile-avatar { width:75px; height:75px; border-radius:50%; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:2rem; border:3px solid #fdd9c5; overflow:hidden; }
+    .profile-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .profile-card h3 { color:rgba(139,21,56,0.95); font-size:1.1rem; margin-bottom:4px; }
+    .profile-age-loc { font-size:0.82rem; color:#999; margin-bottom:10px; }
+    .profile-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:15px; }
+    .tag { background:#fff0e8; color:#b5451b; font-size:0.75rem; padding:3px 10px; border-radius:15px; font-weight:bold; }
+    .btn-interest { width:100%; padding:9px; background:rgba(139,21,56,0.95); color:white; border:none; border-radius:20px; font-size:0.88rem; font-family:inherit; font-weight:bold; cursor:pointer; transition:background 0.3s; }
+    .btn-interest:hover { background:rgba(110,16,44,1); }
+    .btn-interest.sent { background:#2a9d8f; cursor:default; }
+    .no-results { display:none; text-align:center; padding:50px 20px; color:#999; }
+    .no-results .no-icon { font-size:3rem; margin-bottom:12px; }
+    /* Loading spinner */
+    .loading-msg { text-align:center; color:rgba(139,21,56,0.95); padding:30px; font-size:1rem; }
+    @media (max-width:700px) { .filter-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:480px) { .filter-grid { grid-template-columns:1fr; } .filter-btn-row { flex-direction:column; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><h2>💍Soulconnect</h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search Matches</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html" class="btn-register">Register Free</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="search.html">Search Matches</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register Free</a>
+  </div>
+
+  <div class="search-page">
+    <div class="search-banner">
+      <h1>🔍 Search Matches</h1>
+      <p>Find your perfect life partner using the filters below</p>
+    </div>
+
+    <div class="filter-section">
+      <h3>🎯 Filter Profiles</h3>
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label>Looking For</label>
+          <select id="f_gender">
+            <option value="">Any</option>
+            <option value="male">Male (Groom)</option>
+            <option value="female">Female (Bride)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Age From</label>
+          <input type="number" id="f_ageMin" placeholder="e.g. 22" min="18" max="60" />
+        </div>
+        <div class="filter-group">
+          <label>Age To</label>
+          <input type="number" id="f_ageMax" placeholder="e.g. 30" min="18" max="60" />
+        </div>
+        <div class="filter-group">
+          <label>Religion</label>
+          <select id="f_religion">
+            <option value="">Any Religion</option>
+            <option>Hindu</option><option>Muslim</option><option>Christian</option>
+            <option>Sikh</option><option>Jain</option><option>Buddhist</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Education</label>
+          <select id="f_education">
+            <option value="">Any Education</option>
+            <option>B.Tech / B.E.</option><option>MBA</option>
+            <option>MBBS / Doctor</option><option>Post Graduate</option><option>Other Graduate</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>State</label>
+          <select id="f_state">
+            <option value="">Any State</option>
+            <option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option>
+            <option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option>
+            <option>Uttar Pradesh</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- NEW: Subcaste / Caste search field -->
+        <div class="filter-group">
+          <label>Caste / Community</label>
+          <input type="text" id="f_caste" placeholder="e.g. Brahmin, Yadav" />
+        </div>
+        <div class="filter-group">
+          <label>Search by Name</label>
+          <input type="text" id="f_name" placeholder="e.g. Rahul, Priya" />
+        </div>
+      <div class="filter-btn-row">
+        <button class="btn-reset" onclick="resetFilters()">↺ Reset</button>
+        <button class="btn-search" onclick="searchProfiles()">🔍 Search Now</button>
+      </div>
+    </div>
+
+    <div class="results-section">
+      <div class="results-header">
+        <h3>Matching Profiles</h3>
+        <span class="results-count" id="resultsCount">Loading...</span>
+      </div>
+      <div class="profiles-grid" id="profilesGrid">
+        <p class="loading-msg">⏳ Loading profiles from database...</p>
+      </div>
+      <div class="no-results" id="noResults">
+        <div class="no-icon">💔</div>
+        <p>No profiles match your filters.<br>Try adjusting or resetting the filters.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+
+    // Emoji avatars used when no profile picture is uploaded
+    var avatarColors = ["#f4a261","#e76f51","#2a9d8f","#457b9d","#6a4c93","#1982c4","#8ac926","#ff595e","#ffca3a","#6a994e"];
+    var avatarEmoji  = { "male": "👨", "female": "👩" };
+
+    // ============================================
+    // LOAD ALL PROFILES ON PAGE OPEN
+    // Calls PHP search.php with no filters
+    // ============================================
+    window.onload = function () {
+      loadProfilesFromDB({});
+    };
+
+    // ============================================
+    // SEARCH — read filters and fetch from DB
+    // ============================================
+    function searchProfiles() {
+      var filters = {
+        gender:    document.getElementById("f_gender").value,
+        age_min:   document.getElementById("f_ageMin").value,
+        age_max:   document.getElementById("f_ageMax").value,
+        religion:  document.getElementById("f_religion").value,
+        education: document.getElementById("f_education").value,
+        state:     document.getElementById("f_state").value,
+        caste:     document.getElementById("f_caste").value ,
+        name:      document.getElementById("f_name").value 
+      };
+      loadProfilesFromDB(filters);
+    }
+
+    // ============================================
+    // FETCH PROFILES FROM PHP
+    // Builds URL query string and calls search.php
+    // ============================================
+    function loadProfilesFromDB(filters) {
+      document.getElementById("profilesGrid").innerHTML = '<p class="loading-msg">⏳ Searching...</p>';
+      document.getElementById("noResults").style.display = "none";
+      document.getElementById("resultsCount").textContent = "Searching...";
+
+      // Build URL parameters from filters object
+      // e.g. ?gender=female&religion=Hindu
+      var params = new URLSearchParams();
+      for (var key in filters) {
+        if (filters[key] !== '') {
+          params.append(key, filters[key]);
+        }
+      }
+
+      // Call PHP backend — GET request with query string
+      fetch("/heysoul/backend/search.php?" + params.toString())
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          if (data.success) {
+            renderProfiles(data.profiles);
+          } else {
+            document.getElementById("profilesGrid").innerHTML = '';
+            document.getElementById("resultsCount").textContent = "Error loading profiles";
+          }
+        })
+        .catch(function(error) {
+          document.getElementById("profilesGrid").innerHTML =
+            '<p class="loading-msg">❌ Cannot connect to server. Is XAMPP running?</p>';
+          document.getElementById("resultsCount").textContent = "Server error";
+        });
+    }
+
+    // ============================================
+    // RENDER PROFILE CARDS FROM PHP DATA
+    // ============================================
+    function renderProfiles(profileList) {
+      var grid     = document.getElementById("profilesGrid");
+      var noResult = document.getElementById("noResults");
+      var countBox = document.getElementById("resultsCount");
+
+      grid.innerHTML = "";
+
+      if (profileList.length === 0) {
+        noResult.style.display = "block";
+        countBox.textContent   = "0 profiles found";
+        return;
+      }
+
+      noResult.style.display = "none";
+      countBox.textContent   = profileList.length + " profile(s) found";
+
+      for (var i = 0; i < profileList.length; i++) {
+        var p     = profileList[i];
+        var color = avatarColors[i % avatarColors.length]; // cycle through colors
+        var emoji = avatarEmoji[p.gender] || "👤";
+
+        // Build avatar — use real photo if available, else show emoji
+        var avatarHTML;
+        if (p.profile_pic) {
+          avatarHTML = '<div class="profile-avatar"><img src="' + p.profile_pic + '" alt="' + p.name + '" /></div>';
+        } else {
+          avatarHTML = '<div class="profile-avatar" style="background-color:' + color + '">' + emoji + '</div>';
+        }
+
+        // Build full card HTML
+        var cardHTML =
+          '<div class="profile-card">' +
+            avatarHTML +
+            '<h3>' + p.name + '</h3>' +
+            '<p class="profile-age-loc">📍 ' + p.city + ', ' + p.state + ' &nbsp;|&nbsp; Age: ' + p.age + '</p>' +
+            '<div class="profile-tags">' +
+              '<span class="tag">🎓 ' + p.education + '</span>' +
+              '<span class="tag">🪔 ' + p.religion + '</span>' +
+              '<span class="tag">💼 ' + p.occupation + '</span>' +
+            '</div>' +
+            '<button class="btn-interest" onclick="sendInterest(this, ' + p.id + ', \'' + p.name + '\')">' +
+              '💌 Send Interest' +
+            '</button>' +
+          '</div>';
+
+        grid.innerHTML += cardHTML;
+      }
+    }
+
+    // ============================================
+    // SEND INTEREST — calls send_interest.php
+    // ============================================
+    function sendInterest(btn, receiverId, name) {
+      if (btn.classList.contains("sent")) return; // already sent
+
+      var formData = new URLSearchParams();
+      formData.append("receiver_id", receiverId);
+
+      fetch("/heysoul/backend/send_interest.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString()
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        if (data.success) {
+          btn.textContent = "✅ Interest Sent!";
+          btn.classList.add("sent");
+        } else {
+          // If not logged in, redirect to login page
+          if (data.message.includes("login")) {
+            alert("Please login first to send interest!");
+            window.location.href = "login.html";
+          } else {
+            alert(data.message);
+          }
+        }
+      })
+      .catch(function() {
+        alert("❌ Server error. Please try again.");
+      });
+    }
+
+    // ============================================
+    // RESET FILTERS
+    // ============================================
+    function resetFilters() {
+      document.getElementById("f_gender").value    = "";
+      document.getElementById("f_ageMin").value    = "";
+      document.getElementById("f_ageMax").value    = "";
+      document.getElementById("f_religion").value  = "";
+      document.getElementById("f_education").value = "";
+      document.getElementById("f_state").value     = "";
+      loadProfilesFromDB({});
+    }
+
+  </script>
+</body>
+</html>

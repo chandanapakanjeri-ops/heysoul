@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the website look good on mobile phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soulconnect - Find Your Life Partner</title>
+  <link rel="stylesheet" href="style.css">
+  </head>
+
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="navbar">
+    <div class="nav-logo"><h2>💍Soulconnect</h2></div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Search Matches</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html" class="btn-register">Register Free</a></li>
+    </ul>
+
+    <!-- Shows only on mobile -->
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- Mobile dropdown menu (hidden by default) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="search.html">Search Matches</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register Free</a>
+  </div>
+
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Perfect Life Partner</h1>
+      <p>Connecting hearts across India with trust and tradition.</p>
+      <a href="register.html" class="btn-primary">✨ Create Your Profile</a>
+      <a href="search.html" class="btn-secondary">🔍 Search Matches</a>
+    </div>
+  </section>
+
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Simple 4 steps to find your life partner</p>
+
+    <div class="steps-container">
+      <div class="step-card">
+        <div class="step-icon">📝</div>
+        <h3>1. Register</h3>
+        <p>Create your free profile with your details and preferences.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🔍</div>
+        <h3>2. Search</h3>
+        <p>Browse thousands of verified profiles matching your criteria.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">💬</div>
+        <h3>3. Connect</h3>
+        <p>Send interest and start a conversation with your match.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">💒</div>
+        <h3>4. Celebrate</h3>
+        <p>Meet in person and begin your beautiful journey together.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SUCCESS STORIES ========== -->
+  <section class="success-stories">
+    <h2 class="section-title">Success Stories</h2>
+    <p class="section-subtitle">Real couples who found love on Souconnect</p>
+
+    <div class="stories-container">
+
+      <div class="story-card">
+        <div class="couple-photo" style="background-color: #f4a261;">👫</div>
+        <h3>Priya &amp; Arjun</h3>
+        <p class="story-location">📍 Hyderabad</p>
+        <p class="story-text">"We matched through BandhanSetu in 2023. Our families loved each other and we got married within 6 months!"</p>
+        <span class="married-date">💍 Married: Feb 2024</span>
+      </div>
+
+      <div class="story-card">
+        <div class="couple-photo" style="background-color: #e76f51;">👩‍❤️‍👨</div>
+        <h3>Sneha &amp; Rahul</h3>
+        <p class="story-location">📍 Bangalore</p>
+        <p class="story-text">"I almost gave up on arranged marriage. But Rahul's profile caught my eye and we've been inseparable ever since!"</p>
+        <span class="married-date">💍 Married: Nov 2023</span>
+      </div>
+
+      <div class="story-card">
+        <div class="couple-photo" style="background-color: #2a9d8f;">💑</div>
+        <h3>Meena &amp; Vikram</h3>
+        <p class="story-location">📍 Chennai</p>
+        <p class="story-text">"Same religion, same values, same dreams. BandhanSetu found us the most compatible match possible!"</p>
+        <span class="married-date">💍 Married: Mar 2024</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== STATISTICS ========== -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-box">
+        <h2 id="profileCount">0</h2>
+        <p>Profiles Registered</p>
+      </div>
+      <div class="stat-box">
+        <h2>5,000+</h2>
+        <p>Successful Marriages</p>
+      </div>
+      <div class="stat-box">
+        <h2>20+</h2>
+        <p>States Covered</p>
+      </div>
+      <div class="stat-box">
+        <h2>100%</h2>
+        <p>Free Registration</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>© 2025 soulconnect | Made with ❤️ as a college project</p>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="register.html">Register</a> |
+      <a href="login.html">Login</a> |
+      <a href="search.html">Search</a>
+    </p>
+  </footer>
+  
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,11 +1,4 @@
 
-    // ---- Function 1: Toggle the mobile menu ----
-    // Runs when the hamburger button is clicked
-    function toggleMenu() {
-      var menu = document.getElementById("mobileMenu");
-      menu.classList.toggle("open"); // adds or removes the "open" class
-    }
-
     // ---- Function 2: Count-up animation for the statistics ----
     // Makes the number count up from 0 to 50,000
     function animateCounter() {

@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Dashboard - Soulconnect</title>
   <link rel="stylesheet" href="style.css">
   <style>
@@ -366,17 +365,24 @@
     var avatarEmoji  = { "male": "👨", "female": "👩" };
 
     window.onload = function () {
-      fetch("../backend/dashboard.php")
+      fetch("/heysoul/backend/dashboard.php", { credentials: "include" })
         .then(function(r) { return r.json(); })
         .then(function(data) {
 
           document.getElementById("loadingScreen").style.display = "none";
 
           if (!data.success) {
-            if (data.redirect) { alert("Please login first!"); window.location.href = data.redirect; }
-            else { document.getElementById("welcomeMsg").textContent = "❌ " + data.message; }
+            // Clear local login state since session is gone
+            localStorage.removeItem('hs_logged_in');
+            localStorage.removeItem('hs_user_name');
+            alert("Please login first!");
+            window.location.href = "/heysoul/frontend/login.html";
             return;
           }
+
+          // Keep localStorage in sync
+          localStorage.setItem('hs_logged_in', '1');
+          localStorage.setItem('hs_user_name', data.user ? data.user.first_name : '');
 
           document.getElementById("dashContent").style.display = "block";
 
@@ -440,13 +446,13 @@
         });
     };
 
-    // =============================================
-    // ✅ MODIFIED: togglePanel() — added full 'matches' branch.
+    // 
+    // MODIFIED: togglePanel() — added full 'matches' branch.
     // Before: only handled 'sent' and 'received'. Clicking
     // the Mutual Matches card did nothing (silent fail).
     // Now: all three panels open/close correctly and
     // closing one always closes the other two.
-    // =============================================
+    //
     function togglePanel(type) {
       var pR = document.getElementById("panelReceived");
       var pS = document.getElementById("panelSent");
@@ -567,7 +573,8 @@
       formData.append("sender_id", senderId);
       formData.append("action",    action);
 
-      fetch("../backend/respond_interest.php", {
+      fetch("/heysoul/backend/respond_interest.php", {
+        credentials: "include",
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
@@ -640,8 +647,8 @@
       if (btn.classList.contains("sent")) return;
       var formData = new URLSearchParams();
       formData.append("receiver_id", receiverId);
-      fetch("../backend/send_interest.php", {
-        method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      fetch("/heysoul/backend/send_interest.php", {
+        method:"POST", credentials:"include", headers:{"Content-Type":"application/x-www-form-urlencoded"},
         body:formData.toString()
       })
       .then(function(r){return r.json();})

@@ -1,16 +1,10 @@
 <?php
-// =============================================
-// logout.php — Logs the user out
-//
-// Destroys the PHP session (clears all session
-// variables) and redirects to the home page.
-// =============================================
-
-session_start();       // Must start session before we can destroy it
-session_destroy();     // Deletes all session data from server
-
-// Redirect to home page after logout
-// header('Location: ...') tells browser to go to a new URL
-header('Location: ../frontend/index.html');
+require_once __DIR__ . '/session_config.php';
+$_SESSION = [];
+session_destroy();
+// Delete the cookie explicitly
+setcookie(session_name(), '', time() - 3600, '/');
+// Redirect to a page that clears localStorage
+header('Location: ../frontend/logged_out.html');
 exit();
 ?>

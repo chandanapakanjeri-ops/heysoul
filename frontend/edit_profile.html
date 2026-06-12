@@ -409,7 +409,7 @@
     // Calls edit_profile.php with GET request
     // =============================================
     window.onload = function () {
-      fetch("../backend/edit_profile.php")
+      fetch("/heysoul/backend/edit_profile.php", { credentials: "include" })
         .then(function(r) { return r.json(); })
         .then(function(data) {
 
@@ -526,8 +526,9 @@
       btn.disabled = true;
 
       // POST to PHP
-      fetch("../backend/edit_profile.php", {
+      fetch("/heysoul/backend/edit_profile.php", {
         method: "POST",
+        credentials: "include",
         body: formData
       })
       .then(function(r) { return r.json(); })

@@ -352,6 +352,7 @@
       // ---- Send data to PHP using fetch() ----
       // fetch() sends an HTTP request without reloading the page
       fetch("/heysoul/backend/register.php", {
+        credentials: "include",
         method: "POST",
         body: formData     // FormData handles multipart encoding automatically
       })

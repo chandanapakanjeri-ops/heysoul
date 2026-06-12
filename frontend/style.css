@@ -36,9 +36,9 @@
     }
 
 
-    /* =====================
+    /* 
        NAVBAR
-    ===================== */
+     */
     
     .navbar {
     	    color:white;
@@ -124,9 +124,9 @@
     }
 
 
-    /* =====================
+    /* 
        HERO BANNER
-    ===================== */
+    */
 .hero {
   background: linear-gradient(135deg, rgba(139, 21, 56, 0.8), rgba(90, 14, 36, 0.6)),
                         url('matrimony.jpeg') center/cover;
@@ -201,9 +201,8 @@
     }
 
 
-    /* =====================
-       HOW IT WORKS
-    ===================== */
+    /* 
+       HOW IT WORKS */
     .how-it-works {
       padding: 70px 20px;
       background-color: #ffffff;
@@ -285,6 +284,28 @@
       justify-content: center;
       font-size: 2rem;
     }
+    /* ---- Real photo style for success stories ---- */
+.couple-photo-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;       /* makes it a circle */
+  margin: 0 auto 15px;
+  overflow: hidden;         /* hides corners outside circle */
+  border: 4px solid #fdd9c5;
+  box-shadow: 0 4px 15px rgba(139,21,56,0.2);
+}
+
+.couple-photo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* fills circle without stretching */
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.couple-photo-img img:hover {
+  transform: scale(1.08);   /* slight zoom on hover */
+}
 
     .story-card h3 {
       color: rgba(139, 21, 56, 0.95);

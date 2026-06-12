@@ -8,10 +8,10 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+require_once __DIR__ . '/session_config.php';
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-
-session_start();
+header('Access-Control-Allow-Origin: ' . (isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '*'));
+header('Access-Control-Allow-Credentials: true');
 
 // Must be logged in
 if (!isset($_SESSION['user_id'])) {

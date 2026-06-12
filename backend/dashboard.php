@@ -2,10 +2,10 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+require_once __DIR__ . '/session_config.php';
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-
-session_start();
+header('Access-Control-Allow-Origin: ' . (isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '*'));
+header('Access-Control-Allow-Credentials: true');
 
 $conn = mysqli_connect('localhost', 'root', '', 'soulconnect');
 if (!$conn) {
@@ -14,7 +14,7 @@ if (!$conn) {
 }
 
 if (!isset($_SESSION['user_id'])) {
-    echo json_encode(['success' => false, 'message' => 'Not logged in.', 'redirect' => '../frontend/login.html']);
+    echo json_encode(['success' => false, 'message' => 'Not logged in.', 'redirect' => '/heysoul/frontend/login.html']);
     exit();
 }
 

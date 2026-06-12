@@ -97,15 +97,10 @@
   <script src="main.js"></script>
   <script>
 
-    // ============================================
-    // LOGIN FUNCTION — sends data to PHP login.php
-    // ============================================
     function loginUser() {
       var email    = document.getElementById("email").value.trim();
       var password = document.getElementById("password").value.trim();
-      var errorBox = document.getElementById("errorMsg");
 
-      // Basic frontend validation
       if (!email || !password) {
         showError("⚠️ Please fill in both email and password.");
         return;
@@ -119,56 +114,64 @@
         return;
       }
 
-      // Show loading state
       var btn = document.getElementById("loginBtn");
       btn.textContent = "⏳ Logging in...";
       btn.classList.add("loading");
       btn.disabled = true;
 
-      // Build form data to send to PHP
-      // URLSearchParams works for text-only forms (no file uploads)
       var formData = new URLSearchParams();
       formData.append("email",    email);
       formData.append("password", password);
 
-      // Send POST request to login.php
+      // =============================================
+      // IMPORTANT: This path must match YOUR folder
+      // Your file is at: heysoul/backend/login.php
+      // Your HTML is at: heysoul/frontend/login.html
+      // So from frontend/ we go up one level with ../
+      // =============================================
       fetch("/heysoul/backend/login.php", {
+        credentials: "include",
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
       })
       .then(function(response) {
-        return response.json(); // parse JSON from PHP
+        // First check if response is OK
+        if (!response.ok) {
+          throw new Error("HTTP error! Status: " + response.status);
+        }
+        return response.json();
       })
       .then(function(data) {
         if (data.success) {
-          // Login worked — redirect to search page
+          // Save login state locally so dashboard survives page navigation
+          localStorage.setItem('hs_logged_in', '1');
+          localStorage.setItem('hs_user_name', data.user_name || '');
           alert("✅ " + data.message);
-          window.location.href = data.redirect || "search.html";
+          window.location.href = data.redirect || "dashboard.html";
         } else {
-          // Show error from PHP
-          showError(data.message);
+          showError("❌ " + data.message);
           btn.textContent = "🚀 Login to My Account";
           btn.classList.remove("loading");
           btn.disabled = false;
         }
       })
       .catch(function(error) {
-        showError("❌ Cannot connect to server. Is XAMPP running?");
+        // Show the actual error to help debug
+        showError("❌ Error: " + error.message + " — Check browser Console (F12) for details.");
         btn.textContent = "🚀 Login to My Account";
         btn.classList.remove("loading");
         btn.disabled = false;
+        console.error("Fetch error:", error);
       });
     }
 
-    // ---- Forgot password ----
     function forgotPassword() {
       var email = document.getElementById("email").value.trim();
       if (!email) {
-        alert("Please enter your email address first, then click Forgot Password.");
+        alert("Please enter your email address first.");
       } else {
-        alert("📧 Password reset link would be sent to: " + email +
-              "\n(This feature requires an email server setup.)");
+        alert("📧 Password reset would be sent to: " + email);
       }
     }
 

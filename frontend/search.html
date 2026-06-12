@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
   <title>Search Matches - Soulconnect</title>
   <link rel="stylesheet" href="style.css">
   <style>
@@ -54,14 +53,16 @@
     <div class="nav-logo"><h2>💍Soulconnect</h2></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">My Dashboard</a></li>
       <li><a href="search.html">Search Matches</a></li>
       <li><a href="login.html">Login</a></li>
       <li><a href="register.html" class="btn-register">Register Free</a></li>
     </ul>
-    <button class="hamburger" onclick="toggleMenu()">☰</button>
+ 
   </nav>
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html">Home</a>
+    <a href="dashboard.html">My Dashboard</a>
     <a href="search.html">Search Matches</a>
     <a href="login.html">Login</a>
     <a href="register.html">Register Free</a>
@@ -200,7 +201,7 @@
       }
 
       // Call PHP backend — GET request with query string
-      fetch("/heysoul/backend/search.php?" + params.toString())
+      fetch("/heysoul/backend/search.php?" + params.toString(), { credentials: "include" })
         .then(function(response) {
           return response.json();
         })
@@ -281,6 +282,7 @@
       formData.append("receiver_id", receiverId);
 
       fetch("/heysoul/backend/send_interest.php", {
+        credentials: "include",
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
@@ -315,6 +317,8 @@
       document.getElementById("f_religion").value  = "";
       document.getElementById("f_education").value = "";
       document.getElementById("f_state").value     = "";
+      document.getElementById("f_name").value      = "";   // ✅ added
+  document.getElementById("f_caste").value     = "";   // ✅ added
       loadProfilesFromDB({});
     }
 
